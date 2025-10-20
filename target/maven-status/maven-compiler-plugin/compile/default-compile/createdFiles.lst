@@ -1,0 +1,5 @@
+com\iotweb\store\InMemoryReadingStore.class
+com\iotweb\model\SensorReading.class
+com\iotweb\servlet\ReceiveDataServlet.class
+com\iotweb\servlet\DashboardServlet.class
+com\iotweb\servlet\RecentDataServlet.class
