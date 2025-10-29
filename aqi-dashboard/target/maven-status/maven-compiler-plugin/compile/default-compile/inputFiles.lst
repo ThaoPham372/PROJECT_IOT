@@ -1,0 +1,11 @@
+F:\CODE\aqi-dashboard\src\main\java\com\iotweb\servlet\DashboardServlet.java
+F:\CODE\aqi-dashboard\src\main\java\com\iotweb\dao\DBConnection.java
+F:\CODE\aqi-dashboard\src\main\java\com\iotweb\model\TelemetrySeriesResponse.java
+F:\CODE\aqi-dashboard\src\main\java\com\iotweb\service\TelemetryService.java
+F:\CODE\aqi-dashboard\src\main\java\com\iotweb\dao\TelemetryDAO.java
+F:\CODE\aqi-dashboard\src\main\java\com\iotweb\model\Telemetry.java
+F:\CODE\aqi-dashboard\src\main\java\com\iotweb\servlet\TelemetryLatestServlet.java
+F:\CODE\aqi-dashboard\src\main\java\com\iotweb\config\DatabaseConfig.java
+F:\CODE\aqi-dashboard\src\main\java\com\iotweb\servlet\TelemetryPostServlet.java
+F:\CODE\aqi-dashboard\src\main\java\com\iotweb\servlet\SseStreamServlet.java
+F:\CODE\aqi-dashboard\src\main\java\com\iotweb\servlet\TelemetryServlet.java

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Gửi Dữ Liệu Telemetry</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #28a745;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #218838;
+        }
+        .response {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        .response.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .response.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .auto-fill-btn {
+            background: #667eea;
+            margin-left: 10px;
+        }
+        .auto-fill-btn:hover {
+            background: #5568d3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📡 Test Gửi Dữ Liệu Telemetry</h1>
+        
+        <form id="telemetryForm">
+            <div class="form-group">
+                <label for="baseUrl">Base URL (Context Path):</label>
+                <input type="text" id="baseUrl" value="http://localhost:8080/aqi-dashboard-1.0.0" placeholder="http://localhost:8080/aqi-dashboard-1.0.0">
+                <small style="color: #666;">Thay đổi nếu context path khác</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="deviceId">Device ID:</label>
+                <input type="text" id="deviceId" value="ESP32_01" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="timestamp">Timestamp (ISO 8601) - Để trống để dùng thời gian server:</label>
+                <input type="text" id="timestamp" placeholder="2025-10-29T15:30:00+07:00">
+                <small style="color: #666;">Tự động điền sẽ dùng giờ Việt Nam (UTC+7)</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="temperature">Temperature (°C):</label>
+                <input type="number" step="0.1" id="temperature" placeholder="27.5">
+            </div>
+            
+            <div class="form-group">
+                <label for="humidity">Humidity (%):</label>
+                <input type="number" step="0.1" id="humidity" placeholder="60.5">
+            </div>
+            
+            <div class="form-group">
+                <label for="pm25">PM2.5 (μg/m³):</label>
+                <input type="number" step="0.1" id="pm25" placeholder="12.3">
+            </div>
+            
+            <div class="form-group">
+                <label for="aqi">AQI:</label>
+                <input type="number" id="aqi" placeholder="45">
+            </div>
+            
+            <button type="submit">Gửi Dữ Liệu</button>
+            <button type="button" class="auto-fill-btn" onclick="autoFillSample()">Tự Động Điền Dữ Liệu Mẫu</button>
+            <button type="button" class="auto-fill-btn" onclick="sendRandomData()">Gửi Dữ Liệu Ngẫu Nhiên</button>
+        </form>
+        
+        <div id="response" class="response"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById('telemetryForm');
+        const responseDiv = document.getElementById('response');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const baseUrl = document.getElementById('baseUrl').value.trim() || '';
+            const url = `${baseUrl}/api/telemetry`;
+            
+            // Build JSON payload
+            const payload = {};
+            payload.deviceId = document.getElementById('deviceId').value.trim();
+            
+            const timestamp = document.getElementById('timestamp').value.trim();
+            if (timestamp) {
+                payload.timestamp = timestamp;
+            }
+            
+            const temperature = document.getElementById('temperature').value;
+            if (temperature) payload.temperature = parseFloat(temperature);
+            
+            const humidity = document.getElementById('humidity').value;
+            if (humidity) payload.humidity = parseFloat(humidity);
+            
+            const pm25 = document.getElementById('pm25').value;
+            if (pm25) payload.pm25 = parseFloat(pm25);
+            
+            const aqi = document.getElementById('aqi').value;
+            if (aqi) payload.aqi = parseInt(aqi);
+            
+            try {
+                console.log('Sending to:', url);
+                console.log('Payload:', payload);
+                
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (response.status === 204) {
+                    showResponse('✅ Thành công! Dữ liệu đã được gửi và lưu vào database. (204 No Content)', 'success');
+                } else {
+                    const errorText = await response.text();
+                    showResponse(`❌ Lỗi ${response.status}: ${errorText}`, 'error');
+                }
+            } catch (error) {
+                showResponse(`❌ Lỗi kết nối: ${error.message}`, 'error');
+            }
+        });
+        
+        function autoFillSample() {
+            document.getElementById('deviceId').value = 'ESP32_01';
+            document.getElementById('timestamp').value = getVietnamTimeISO();
+            document.getElementById('temperature').value = '27.8';
+            document.getElementById('humidity').value = '62.3';
+            document.getElementById('pm25').value = '11.5';
+            document.getElementById('aqi').value = '42';
+        }
+        
+        function sendRandomData() {
+            // Generate random values in reasonable ranges
+            const temperature = (25 + Math.random() * 5).toFixed(1); // 25-30°C
+            const humidity = (50 + Math.random() * 20).toFixed(1); // 50-70%
+            const pm25 = (8 + Math.random() * 10).toFixed(1); // 8-18 μg/m³
+            const aqi = Math.floor(30 + Math.random() * 30); // 30-60
+            
+            document.getElementById('deviceId').value = 'ESP32_01';
+            document.getElementById('timestamp').value = getVietnamTimeISO();
+            document.getElementById('temperature').value = temperature;
+            document.getElementById('humidity').value = humidity;
+            document.getElementById('pm25').value = pm25;
+            document.getElementById('aqi').value = aqi;
+            
+            // Auto submit
+            form.dispatchEvent(new Event('submit'));
+        }
+        
+        // Hàm lấy thời gian Việt Nam (UTC+7) ở định dạng ISO 8601
+        function getVietnamTimeISO() {
+            const now = new Date();
+            // Chuyển sang múi giờ Việt Nam (UTC+7)
+            const vietnamOffset = 7 * 60; // 7 giờ = 420 phút
+            const localOffset = now.getTimezoneOffset(); // offset hiện tại (phút, âm nếu trước UTC)
+            const vietnamTime = new Date(now.getTime() + (vietnamOffset + localOffset) * 60 * 1000);
+            
+            // Format thành ISO 8601 với +07:00
+            const year = vietnamTime.getFullYear();
+            const month = String(vietnamTime.getMonth() + 1).padStart(2, '0');
+            const day = String(vietnamTime.getDate()).padStart(2, '0');
+            const hours = String(vietnamTime.getHours()).padStart(2, '0');
+            const minutes = String(vietnamTime.getMinutes()).padStart(2, '0');
+            const seconds = String(vietnamTime.getSeconds()).padStart(2, '0');
+            
+            return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}+07:00`;
+        }
+        
+        function showResponse(message, type) {
+            responseDiv.textContent = message;
+            responseDiv.className = `response ${type}`;
+            responseDiv.style.display = 'block';
+            
+            // Auto hide after 5 seconds for success
+            if (type === 'success') {
+                setTimeout(() => {
+                    responseDiv.style.display = 'none';
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>
+
