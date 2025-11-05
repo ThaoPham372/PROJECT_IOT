@@ -84,13 +84,19 @@
         <form id="telemetryForm">
             <div class="form-group">
                 <label for="baseUrl">Base URL (Context Path):</label>
-                <input type="text" id="baseUrl" value="http://localhost:8080/aqi-dashboard-1.0.0" placeholder="http://localhost:8080/aqi-dashboard-1.0.0">
-                <small style="color: #666;">Thay đổi nếu context path khác</small>
+                <input type="text" id="baseUrl" value="http://localhost:8080/aqi-dashboard" placeholder="http://localhost:8080/aqi-dashboard">
+                <small style="color: #666;">⚠️ Lưu ý: Context path thường là <strong>/aqi-dashboard</strong> (không phải -1.0.0)</small>
             </div>
             
             <div class="form-group">
-                <label for="deviceId">Device ID:</label>
+                <label for="deviceId">Device ID (PHẢI KHỚP VỚI DASHBOARD):</label>
                 <input type="text" id="deviceId" value="ESP32_01" required>
+                <small style="color: #ff5722; font-weight: bold;">⚠️ QUAN TRỌNG: Device ID phải khớp CHÍNH XÁC với dashboard (case-sensitive)</small>
+            </div>
+            
+            <div class="form-group">
+                <button type="button" class="auto-fill-btn" onclick="checkSSEConnection()" style="background: #2196f3;">🔍 Kiểm Tra SSE Connection</button>
+                <div id="sseStatus" style="margin-top: 10px; padding: 10px; border-radius: 5px; display: none;"></div>
             </div>
             
             <div class="form-group">
@@ -171,7 +177,12 @@
                 });
                 
                 if (response.status === 204) {
-                    showResponse('✅ Thành công! Dữ liệu đã được gửi và lưu vào database. (204 No Content)', 'success');
+                    showResponse('✅ Thành công! Dữ liệu đã được gửi và lưu vào database. (204 No Content)\n\n📊 Kiểm tra dashboard - nếu không cập nhật:\n1. Mở Developer Tools (F12) → Console\n2. Kiểm tra SSE connection status\n3. Đảm bảo deviceId khớp chính xác', 'success');
+                    
+                    // Kiểm tra SSE connection sau khi gửi
+                    setTimeout(() => {
+                        checkSSEConnection();
+                    }, 1000);
                 } else {
                     const errorText = await response.text();
                     showResponse(`❌ Lỗi ${response.status}: ${errorText}`, 'error');
@@ -232,11 +243,70 @@
             responseDiv.className = `response ${type}`;
             responseDiv.style.display = 'block';
             
-            // Auto hide after 5 seconds for success
+            // Auto hide after 8 seconds for success (longer to read debug info)
             if (type === 'success') {
                 setTimeout(() => {
                     responseDiv.style.display = 'none';
-                }, 5000);
+                }, 8000);
+            }
+        }
+        
+        // Kiểm tra SSE connection
+        async function checkSSEConnection() {
+            const baseUrl = document.getElementById('baseUrl').value.trim() || '';
+            const deviceId = document.getElementById('deviceId').value.trim();
+            const statusDiv = document.getElementById('sseStatus');
+            
+            statusDiv.style.display = 'block';
+            statusDiv.innerHTML = '🔍 Đang kiểm tra SSE connection...';
+            statusDiv.style.background = '#fff3cd';
+            statusDiv.style.color = '#856404';
+            statusDiv.style.border = '1px solid #ffc107';
+            
+            try {
+                // Test SSE endpoint
+                const sseUrl = `${baseUrl}/sse/stream?deviceId=${encodeURIComponent(deviceId)}`;
+                console.log('Testing SSE URL:', sseUrl);
+                
+                // Thử fetch để kiểm tra endpoint có tồn tại không
+                const response = await fetch(sseUrl, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'text/event-stream'
+                    }
+                });
+                
+                if (response.ok && response.headers.get('content-type')?.includes('text/event-stream')) {
+                    statusDiv.innerHTML = `
+                        ✅ SSE Endpoint hoạt động!<br>
+                        📡 URL: ${sseUrl}<br>
+                        🔑 Device ID: <strong>${deviceId}</strong><br>
+                        <br>
+                        ⚠️ <strong>QUAN TRỌNG:</strong><br>
+                        1. Dashboard phải đang mở và kết nối SSE<br>
+                        2. Device ID trong dashboard phải khớp: <strong>${deviceId}</strong><br>
+                        3. Kiểm tra Console trong dashboard (F12) để xem SSE status<br>
+                        4. Nếu không khớp, dashboard sẽ không nhận được real-time updates
+                    `;
+                    statusDiv.style.background = '#d4edda';
+                    statusDiv.style.color = '#155724';
+                    statusDiv.style.border = '1px solid #c3e6cb';
+                } else {
+                    throw new Error('SSE endpoint không phản hồi đúng');
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `
+                    ❌ Không thể kết nối SSE endpoint<br>
+                    Lỗi: ${error.message}<br>
+                    <br>
+                    🔍 Kiểm tra:<br>
+                    1. Server có đang chạy không?<br>
+                    2. Base URL có đúng không? (${baseUrl})<br>
+                    3. Context path có đúng không? (thường là /aqi-dashboard)
+                `;
+                statusDiv.style.background = '#f8d7da';
+                statusDiv.style.color = '#721c24';
+                statusDiv.style.border = '1px solid #f5c6cb';
             }
         }
     </script>

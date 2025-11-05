@@ -253,7 +253,16 @@ public class SseStreamServlet extends HttpServlet {
                 
                 // Broadcast to all connections for this device
                 for (Telemetry reading : newReadings) {
-                    String data = gson.toJson(reading);
+                    // Build JSON matching required format: {ts, aqi, pm25, temperature, humidity}
+                    // Same format as broadcastToDeviceInternal() for consistency
+                    JsonObject json = new JsonObject();
+                    json.addProperty("ts", reading.getTimestamp() != null ? reading.getTimestamp().toString() : null);
+                    json.addProperty("aqi", reading.getAqi() != null ? reading.getAqi() : null);
+                    json.addProperty("pm25", reading.getPm25() != null ? reading.getPm25() : null);
+                    json.addProperty("temperature", reading.getTemperature() != null ? reading.getTemperature() : null);
+                    json.addProperty("humidity", reading.getHumidity() != null ? reading.getHumidity() : null);
+                    
+                    String data = gson.toJson(json);
                     
                     connections.removeIf(conn -> {
                         try {

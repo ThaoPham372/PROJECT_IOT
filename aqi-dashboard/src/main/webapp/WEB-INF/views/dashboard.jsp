@@ -118,12 +118,44 @@
             padding: 25px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.1);
             text-align: center;
-            transition: transform 0.3s;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
         }
         
         .kpi-card:hover {
             transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
         }
+        
+        .kpi-card.enhanced {
+            border-left: 5px solid;
+        }
+        
+        .kpi-card.aqi-good { border-left-color: #00e676; }
+        .kpi-card.aqi-moderate { border-left-color: #ffc107; }
+        .kpi-card.aqi-unhealthy-sensitive { border-left-color: #ff9800; }
+        .kpi-card.aqi-unhealthy { border-left-color: #ff5722; }
+        .kpi-card.aqi-very-unhealthy { border-left-color: #9c27b0; }
+        .kpi-card.aqi-hazardous { border-left-color: #7b1fa2; }
+        
+        .kpi-card.pm25-good { border-left-color: #00e676; }
+        .kpi-card.pm25-moderate { border-left-color: #ffc107; }
+        .kpi-card.pm25-unhealthy-sensitive { border-left-color: #ff9800; }
+        .kpi-card.pm25-unhealthy { border-left-color: #ff5722; }
+        .kpi-card.pm25-very-unhealthy { border-left-color: #9c27b0; }
+        
+        .kpi-card.temp-comfortable { border-left-color: #2196f3; }
+        .kpi-card.temp-cool { border-left-color: #00bcd4; }
+        .kpi-card.temp-warm { border-left-color: #ff9800; }
+        .kpi-card.temp-hot { border-left-color: #f44336; }
+        .kpi-card.temp-cold { border-left-color: #03a9f4; }
+        
+        .kpi-card.humidity-optimal { border-left-color: #2196f3; }
+        .kpi-card.humidity-comfortable { border-left-color: #4caf50; }
+        .kpi-card.humidity-dry { border-left-color: #ff9800; }
+        .kpi-card.humidity-humid { border-left-color: #00bcd4; }
+        .kpi-card.humidity-very-humid { border-left-color: #03a9f4; }
         
         .kpi-icon {
             font-size: 3rem;
@@ -131,57 +163,133 @@
         }
         
         .kpi-value {
-            font-size: 2.5rem;
+            font-size: 3rem;
             font-weight: bold;
             margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        
+        .kpi-value.enhanced {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
         }
         
         .kpi-label {
             font-size: 1.1rem;
             color: #666;
             margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .kpi-label.enhanced {
+            font-size: 1rem;
+            color: #888;
+            margin-bottom: 15px;
         }
         
         .kpi-status {
-            padding: 5px 15px;
-            border-radius: 20px;
+            padding: 8px 20px;
+            border-radius: 25px;
             font-size: 0.9rem;
             font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
         }
         
         .status-good { background: #d4edda; color: #155724; }
         .status-warning { background: #fff3cd; color: #856404; }
         .status-danger { background: #f8d7da; color: #721c24; }
         
-        .aqi-good { color: #28a745; }
-        .aqi-moderate { color: #ffc107; }
-        .aqi-unhealthy { color: #dc3545; }
-        
-        .charts-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        
-        .chart-card {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-        }
-        
-        .chart-title {
-            font-size: 1.3rem;
-            margin-bottom: 20px;
-            color: #333;
-            text-align: center;
-        }
-        
-        .chart-container {
+        /* Progress bar styles */
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0 10px 0;
             position: relative;
-            height: 300px;
         }
+        
+        .progress-bar {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease, background-color 0.5s ease;
+            position: relative;
+        }
+        
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .progress-bar.aqi-good { background: linear-gradient(90deg, #00e676, #00c853); }
+        .progress-bar.aqi-moderate { background: linear-gradient(90deg, #ffc107, #ffb300); }
+        .progress-bar.aqi-unhealthy-sensitive { background: linear-gradient(90deg, #ff9800, #f57c00); }
+        .progress-bar.aqi-unhealthy { background: linear-gradient(90deg, #ff5722, #e64a19); }
+        .progress-bar.aqi-very-unhealthy { background: linear-gradient(90deg, #9c27b0, #7b1fa2); }
+        .progress-bar.aqi-hazardous { background: linear-gradient(90deg, #7b1fa2, #6a1b9a); }
+        
+        .progress-bar.pm25-good { background: linear-gradient(90deg, #00e676, #00c853); }
+        .progress-bar.pm25-moderate { background: linear-gradient(90deg, #ffc107, #ffb300); }
+        .progress-bar.pm25-unhealthy-sensitive { background: linear-gradient(90deg, #ff9800, #f57c00); }
+        .progress-bar.pm25-unhealthy { background: linear-gradient(90deg, #ff5722, #e64a19); }
+        .progress-bar.pm25-very-unhealthy { background: linear-gradient(90deg, #9c27b0, #7b1fa2); }
+        
+        .progress-bar.temp-comfortable { background: linear-gradient(90deg, #2196f3, #1976d2); }
+        .progress-bar.temp-cool { background: linear-gradient(90deg, #00bcd4, #0097a7); }
+        .progress-bar.temp-warm { background: linear-gradient(90deg, #ff9800, #f57c00); }
+        .progress-bar.temp-hot { background: linear-gradient(90deg, #f44336, #d32f2f); }
+        .progress-bar.temp-cold { background: linear-gradient(90deg, #03a9f4, #0288d1); }
+        
+        .progress-bar.humidity-optimal { background: linear-gradient(90deg, #2196f3, #1976d2); }
+        .progress-bar.humidity-comfortable { background: linear-gradient(90deg, #4caf50, #388e3c); }
+        .progress-bar.humidity-dry { background: linear-gradient(90deg, #ff9800, #f57c00); }
+        .progress-bar.humidity-humid { background: linear-gradient(90deg, #00bcd4, #0097a7); }
+        .progress-bar.humidity-very-humid { background: linear-gradient(90deg, #03a9f4, #0288d1); }
+        
+        .range-info {
+            font-size: 0.85rem;
+            color: #999;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        
+        .aqi-good { color: #00e676; }
+        .aqi-moderate { color: #ffc107; }
+        .aqi-unhealthy-sensitive { color: #ff9800; }
+        .aqi-unhealthy { color: #ff5722; }
+        .aqi-very-unhealthy { color: #9c27b0; }
+        .aqi-hazardous { color: #7b1fa2; }
+        
+        .pm25-good { color: #00e676; }
+        .pm25-moderate { color: #ffc107; }
+        .pm25-unhealthy-sensitive { color: #ff9800; }
+        .pm25-unhealthy { color: #ff5722; }
+        .pm25-very-unhealthy { color: #9c27b0; }
+        
+        .temp-comfortable { color: #2196f3; }
+        .temp-cool { color: #00bcd4; }
+        .temp-warm { color: #ff9800; }
+        .temp-hot { color: #f44336; }
+        .temp-cold { color: #03a9f4; }
+        
+        .humidity-optimal { color: #2196f3; }
+        .humidity-comfortable { color: #4caf50; }
+        .humidity-dry { color: #ff9800; }
+        .humidity-humid { color: #00bcd4; }
+        .humidity-very-humid { color: #03a9f4; }
         
         .status-indicator {
             position: fixed;
@@ -221,10 +329,6 @@
         }
         
         @media (max-width: 768px) {
-            .charts-container {
-                grid-template-columns: 1fr;
-            }
-            
             .custom-range {
                 flex-direction: column;
                 align-items: stretch;
@@ -263,14 +367,8 @@
             <p>Real-time monitoring of air quality and environmental sensors</p>
         </div>
         
-        <div class="status-indicator" id="connectionStatus">
-            <span id="statusText">
-                <% if (latestReading != null) { %>
-                    Connected - Device: <%= deviceId %> | Last Update: <%= lastUpdateStr %>
-                <% } else { %>
-                    No Data Available
-                <% } %>
-            </span>
+        <div class="status-indicator status-connecting" id="connectionStatus">
+            <span id="statusText">Connecting...</span>
         </div>
         
 <!--        <div class="controls">
@@ -285,406 +383,290 @@
         </div>-->
         
         <div class="kpi-cards">
-            <div class="kpi-card">
+            <div class="kpi-card enhanced" id="aqiCard">
                 <div class="kpi-icon">🏭</div>
-                <div class="kpi-value" id="aqiValue">
+                <div class="kpi-value enhanced" id="aqiValue">
                     <% if (latestReading != null && latestReading.getAqi() != null) { %>
                         <%= latestReading.getAqi() %>
                     <% } else { %>
                         --
                     <% } %>
                 </div>
-                <div class="kpi-label">Air Quality Index</div>
+                <div class="kpi-label enhanced">Air Quality Index</div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="aqiProgressBar" style="width: 0%"></div>
+                </div>
                 <div class="kpi-status" id="aqiStatus">
                     <% if (latestReading != null && latestReading.getAqi() != null) { %>
                         <% if (latestReading.getAqi() <= 50) { %>
                             Good
                         <% } else if (latestReading.getAqi() <= 100) { %>
                             Moderate
-                        <% } else { %>
+                        <% } else if (latestReading.getAqi() <= 150) { %>
+                            Unhealthy for Sensitive Groups
+                        <% } else if (latestReading.getAqi() <= 200) { %>
                             Unhealthy
+                        <% } else if (latestReading.getAqi() <= 300) { %>
+                            Very Unhealthy
+                        <% } else { %>
+                            Hazardous
                         <% } %>
                     <% } else { %>
                         No Data
                     <% } %>
                 </div>
+                <div class="range-info" id="aqiRangeInfo">Range: 0-500</div>
             </div>
             
-            <div class="kpi-card">
+            <div class="kpi-card enhanced" id="pm25Card">
                 <div class="kpi-icon">💨</div>
-                <div class="kpi-value" id="pm25Value">
+                <div class="kpi-value enhanced" id="pm25Value">
                     <% if (latestReading != null && latestReading.getPm25() != null) { %>
-                        <%= latestReading.getPm25() %>
+                        <%= String.format("%.1f", latestReading.getPm25()) %>
                     <% } else { %>
                         --
                     <% } %>
                 </div>
-                <div class="kpi-label">PM2.5 (μg/m³)</div>
+                <div class="kpi-label enhanced">PM2.5 (μg/m³)</div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="pm25ProgressBar" style="width: 0%"></div>
+                </div>
                 <div class="kpi-status" id="pm25Status">
                     <% if (latestReading != null && latestReading.getPm25() != null) { %>
                         <% if (latestReading.getPm25() <= 12) { %>
                             Good
-                        <% } else if (latestReading.getPm25() <= 35) { %>
+                        <% } else if (latestReading.getPm25() <= 35.4) { %>
                             Moderate
-                        <% } else { %>
+                        <% } else if (latestReading.getPm25() <= 55.4) { %>
+                            Unhealthy for Sensitive
+                        <% } else if (latestReading.getPm25() <= 150.4) { %>
                             Unhealthy
+                        <% } else { %>
+                            Very Unhealthy
                         <% } %>
                     <% } else { %>
                         No Data
                     <% } %>
                 </div>
+                <div class="range-info" id="pm25RangeInfo">Range: 0-250+ μg/m³</div>
             </div>
             
-            <div class="kpi-card">
+            <div class="kpi-card enhanced" id="tempCard">
                 <div class="kpi-icon">🌡️</div>
-                <div class="kpi-value" id="tempValue">
+                <div class="kpi-value enhanced" id="tempValue">
                     <% if (latestReading != null && latestReading.getTemperature() != null) { %>
-                        <%= latestReading.getTemperature() %>
+                        <%= String.format("%.1f", latestReading.getTemperature()) %>
                     <% } else { %>
                         --
                     <% } %>
                 </div>
-                <div class="kpi-label">Temperature (°C)</div>
+                <div class="kpi-label enhanced">Temperature (°C)</div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="tempProgressBar" style="width: 0%"></div>
+                </div>
                 <div class="kpi-status" id="tempStatus">
                     <% if (latestReading != null && latestReading.getTemperature() != null) { %>
                         <% if (latestReading.getTemperature() >= 18 && latestReading.getTemperature() <= 25) { %>
                             Comfortable
-                        <% } else if (latestReading.getTemperature() < 18) { %>
+                        <% } else if (latestReading.getTemperature() >= 15 && latestReading.getTemperature() < 18) { %>
                             Cool
-                        <% } else { %>
+                        <% } else if (latestReading.getTemperature() > 25 && latestReading.getTemperature() <= 30) { %>
                             Warm
+                        <% } else if (latestReading.getTemperature() > 30) { %>
+                            Hot
+                        <% } else { %>
+                            Cold
                         <% } %>
                     <% } else { %>
                         No Data
                     <% } %>
                 </div>
+                <div class="range-info" id="tempRangeInfo">Range: -10°C to 40°C</div>
             </div>
             
-            <div class="kpi-card">
+            <div class="kpi-card enhanced" id="humidityCard">
                 <div class="kpi-icon">💧</div>
-                <div class="kpi-value" id="humidityValue">
+                <div class="kpi-value enhanced" id="humidityValue">
                     <% if (latestReading != null && latestReading.getHumidity() != null) { %>
-                        <%= latestReading.getHumidity() %>
+                        <%= latestReading.getHumidity().intValue() %>
                     <% } else { %>
                         --
                     <% } %>
                 </div>
-                <div class="kpi-label">Humidity (%)</div>
+                <div class="kpi-label enhanced">Humidity (%)</div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="humidityProgressBar" style="width: 0%"></div>
+                </div>
                 <div class="kpi-status" id="humidityStatus">
                     <% if (latestReading != null && latestReading.getHumidity() != null) { %>
-                        <% if (latestReading.getHumidity() >= 30 && latestReading.getHumidity() <= 60) { %>
+                        <% if (latestReading.getHumidity() >= 40 && latestReading.getHumidity() <= 60) { %>
+                            Optimal
+                        <% } else if (latestReading.getHumidity() >= 30 && latestReading.getHumidity() < 40 || latestReading.getHumidity() > 60 && latestReading.getHumidity() <= 70) { %>
                             Comfortable
                         <% } else if (latestReading.getHumidity() < 30) { %>
                             Dry
-                        <% } else { %>
+                        <% } else if (latestReading.getHumidity() > 70 && latestReading.getHumidity() <= 80) { %>
                             Humid
+                        <% } else { %>
+                            Very Humid
                         <% } %>
                     <% } else { %>
                         No Data
                     <% } %>
                 </div>
+                <div class="range-info" id="humidityRangeInfo">Range: 0-100%</div>
             </div>
-        </div>
-        
-        <div class="charts-container">
-            <div class="chart-card">
-                <div class="chart-title">AQI Over Time</div>
-                <div class="chart-container">
-                    <canvas id="aqiChart"></canvas>
                 </div>
             </div>
             
-            <div class="chart-card">
-                <div class="chart-title">PM2.5 Over Time</div>
-                <div class="chart-container">
-                    <canvas id="pm25Chart"></canvas>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         // Global variables
-        let aqiChart, pm25Chart;
         let eventSource = null;
         const basePath = '${pageContext.request.contextPath}';
         // Single device mode: use server default device ID throughout
         const currentDeviceId = '<%= request.getAttribute("deviceId") != null ? request.getAttribute("deviceId") : com.iotweb.config.DatabaseConfig.getDefaultDeviceId() %>';
-        let currentRange = '6h';
         let lastTs = null; // Last timestamp seen
         let pollingInterval = null; // Polling fallback interval
-        const MAX_CHART_POINTS = 500; // Maximum points in chart
         
         // Initialize dashboard
         document.addEventListener('DOMContentLoaded', function() {
-            initializeCharts();
-            setupTimeFilters();
+            console.log('Dashboard initializing...');
+            console.log('Base path:', basePath);
+            console.log('Current device ID:', currentDeviceId);
+            
+            // Initialize status indicator
+            updateConnectionStatus('connecting');
+            
+            // Load initial data and connect SSE
             loadInitialData();
             connectSSE();
         });
         
-        // Initialize Chart.js charts
-        function initializeCharts() {
-            const commonOptions = {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    x: {
-                        type: 'time',
-                        time: {
-                            displayFormats: {
-                                minute: 'HH:mm',
-                                hour: 'HH:mm',
-                                day: 'MM/DD'
-                            }
-                        }
-                    },
-                    y: {
-                        beginAtZero: true
-                    }
-                },
-                plugins: {
-                    legend: {
-                        display: false
-                    }
-                }
-            };
-            
-            // AQI Chart
-            const aqiCtx = document.getElementById('aqiChart').getContext('2d');
-            aqiChart = new Chart(aqiCtx, {
-                type: 'line',
-                data: {
-                    datasets: [{
-                        label: 'AQI',
-                        data: [],
-                        borderColor: '#dc3545',
-                        backgroundColor: 'rgba(220, 53, 69, 0.1)',
-                        fill: true,
-                        tension: 0.4
-                    }]
-                },
-                options: commonOptions
-            });
-            
-            // PM2.5 Chart
-            const pm25Ctx = document.getElementById('pm25Chart').getContext('2d');
-            pm25Chart = new Chart(pm25Ctx, {
-                type: 'line',
-                data: {
-                    datasets: [{
-                        label: 'PM2.5',
-                        data: [],
-                        borderColor: '#fd7e14',
-                        backgroundColor: 'rgba(253, 126, 20, 0.1)',
-                        fill: true,
-                        tension: 0.4
-                    }]
-                },
-                options: commonOptions
-            });
-        }
-        
-        // Setup time filter buttons
-        function setupTimeFilters() {
-            document.querySelectorAll('.time-filter-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    document.querySelectorAll('.time-filter-btn').forEach(b => b.classList.remove('active'));
-                    this.classList.add('active');
-                    currentRange = this.dataset.range;
-                    loadTimeSeriesData();
-                });
-            });
-        }
-        
         // Load initial data
-        function loadInitialData() {
-            loadTimeSeriesData();
-        }
-        
-        // Load time series data from API
-        async function loadTimeSeriesData() {
+        async function loadInitialData() {
             try {
-                const params = new URLSearchParams({
-                    deviceId: currentDeviceId,
-                    bucket: getBucketForRange(currentRange)
-                });
-                
-                // Add time range if not using quick filters
-                if (currentRange === 'custom') {
-                    const fromTime = document.getElementById('fromTime').value;
-                    const toTime = document.getElementById('toTime').value;
-                    if (fromTime) params.append('from', new Date(fromTime).toISOString());
-                    if (toTime) params.append('to', new Date(toTime).toISOString());
-                } else {
-                    const range = getTimeRange(currentRange);
-                    params.append('from', range.from.toISOString());
-                    params.append('to', range.to.toISOString());
-                    console.log('Loading data for range:', currentRange, 'from:', range.from.toISOString(), 'to:', range.to.toISOString());
-                }
-                
-                const url = `${basePath}/api/series?${params}`;
-                console.log('Fetching:', url);
-                
-                const response = await fetch(url);
-                if (!response.ok) {
-                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-                }
-                
+                const response = await fetch(`${basePath}/api/latest?deviceId=${currentDeviceId}`);
+                if (response.ok) {
                 const data = await response.json();
-                console.log('Received data:', data);
-                console.log('Series length:', data.series ? data.series.length : 0);
-                
-                if (data.series && data.series.length > 0) {
-                    console.log('First point:', data.series[0]);
-                    console.log('Last point:', data.series[data.series.length - 1]);
-                }
-                
-                updateCharts(data.series);
-                updateKPIs(data.series);
-                
-                // Set lastTs from the last point in series
-                if (data.series && data.series.length > 0) {
-                    const lastPoint = data.series[data.series.length - 1];
-                    if (lastPoint.ts) {
-                        lastTs = lastPoint.ts;
-                        console.log('Initial lastTs set to:', lastTs);
+                    if (data) {
+                        updateKPIsWithNewData(data);
+                        if (data.ts) {
+                            lastTs = data.ts;
+                        }
                     }
                 }
-                
             } catch (error) {
-                console.error('Error loading time series data:', error);
-                showError('Failed to load data: ' + error.message);
+                console.error('Error loading initial data:', error);
             }
+            
+            // Initialize progress bars from server-side data if available
+            <% if (latestReading != null) { %>
+                <% if (latestReading.getAqi() != null) { %>
+                    updateAQIDisplay(<%= latestReading.getAqi() %>);
+                <% } %>
+                <% if (latestReading.getPm25() != null) { %>
+                    updatePM25Display(<%= latestReading.getPm25() %>);
+                <% } %>
+                <% if (latestReading.getTemperature() != null) { %>
+                    updateTemperatureDisplay(<%= latestReading.getTemperature() %>);
+                <% } %>
+                <% if (latestReading.getHumidity() != null) { %>
+                    updateHumidityDisplay(<%= latestReading.getHumidity() %>);
+                <% } %>
+            <% } %>
         }
         
-        // Update charts with new data
-        function updateCharts(series) {
-            console.log('updateCharts called with series length:', series ? series.length : 0);
-            
-            if (!series || series.length === 0) {
-                console.warn('No data to display in charts');
-                return;
-            }
-            
-            const aqiData = series.map(point => ({
-                x: new Date(point.ts),
-                y: point.aqi
-            })).filter(point => point.y !== null && point.y !== undefined);
-            
-            const pm25Data = series.map(point => ({
-                x: new Date(point.ts),
-                y: point.pm25
-            })).filter(point => point.y !== null && point.y !== undefined);
-            
-            console.log('AQI data points:', aqiData.length);
-            console.log('PM2.5 data points:', pm25Data.length);
-            
-            if (aqiData.length > 0) {
-                console.log('Sample AQI point:', aqiData[0]);
-            }
-            if (pm25Data.length > 0) {
-                console.log('Sample PM2.5 point:', pm25Data[0]);
-            }
-            
-            aqiChart.data.datasets[0].data = aqiData;
-            pm25Chart.data.datasets[0].data = pm25Data;
-            
-            aqiChart.update('active');
-            pm25Chart.update('active');
-            
-            console.log('Charts updated');
-        }
-        
-        // Update KPI cards
-        function updateKPIs(series) {
-            if (series.length === 0) {
-                document.getElementById('aqiValue').textContent = '--';
-                document.getElementById('pm25Value').textContent = '--';
-                document.getElementById('tempValue').textContent = '--';
-                document.getElementById('humidityValue').textContent = '--';
-                return;
-            }
-            
-            // Get latest values
-            const latest = series[series.length - 1];
-            
-            // Update AQI
-            if (latest.aqi !== null) {
-                document.getElementById('aqiValue').textContent = latest.aqi;
-                document.getElementById('aqiStatus').textContent = getAQIStatus(latest.aqi);
-                document.getElementById('aqiStatus').className = 'kpi-status ' + getAQIStatusClass(latest.aqi);
-            }
-            
-            // Update PM2.5
-            if (latest.pm25 !== null) {
-                document.getElementById('pm25Value').textContent = latest.pm25.toFixed(1);
-                document.getElementById('pm25Status').textContent = getPM25Status(latest.pm25);
-                document.getElementById('pm25Status').className = 'kpi-status ' + getPM25StatusClass(latest.pm25);
-            }
-            
-            // Update Temperature
-            if (latest.temperature !== null) {
-                document.getElementById('tempValue').textContent = latest.temperature.toFixed(1) + '°';
-                document.getElementById('tempStatus').textContent = getTempStatus(latest.temperature);
-                document.getElementById('tempStatus').className = 'kpi-status ' + getTempStatusClass(latest.temperature);
-            }
-            
-            // Update Humidity
-            if (latest.humidity !== null) {
-                document.getElementById('humidityValue').textContent = latest.humidity.toFixed(0) + '%';
-                document.getElementById('humidityStatus').textContent = getHumidityStatus(latest.humidity);
-                document.getElementById('humidityStatus').className = 'kpi-status ' + getHumidityStatusClass(latest.humidity);
-            }
-        }
         
         // Connect to SSE stream
         function connectSSE() {
             if (eventSource) {
                 eventSource.close();
+                eventSource = null;
             }
             
             updateConnectionStatus('connecting');
             
-            eventSource = new EventSource(`${basePath}/sse/stream?deviceId=${currentDeviceId}`);
+            const sseUrl = `${basePath}/sse/stream?deviceId=${currentDeviceId}`;
+            console.log('Connecting to SSE:', sseUrl);
             
-            eventSource.onopen = function() {
-                updateConnectionStatus('connected');
-                stopPollingFallback(); // Stop polling when SSE reconnects
-            };
-            
-            eventSource.addEventListener('connected', function(event) {
-                console.log('SSE connected:', event.data);
-                stopPollingFallback(); // Ensure polling is stopped
-            });
-            
-            eventSource.addEventListener('data', function(event) {
-                try {
-                    const telemetry = JSON.parse(event.data);
-                    updateChartsWithNewPoint(telemetry);
-                    updateKPIsWithNewData(telemetry);
-                } catch (error) {
-                    console.error('Error parsing SSE data:', error);
-                }
-            });
-            
-            eventSource.onerror = function(event) {
-                console.error('SSE error:', event);
+            try {
+                eventSource = new EventSource(sseUrl);
+                
+                eventSource.onopen = function() {
+                    console.log('✅ SSE connection opened');
+                    updateConnectionStatus('connected');
+                    stopPollingFallback(); // Stop polling when SSE reconnects
+                };
+                
+                eventSource.addEventListener('connected', function(event) {
+                    console.log('✅ SSE connected event received:', event.data);
+                    updateConnectionStatus('connected');
+                    stopPollingFallback(); // Ensure polling is stopped
+                });
+                
+                eventSource.addEventListener('data', function(event) {
+                    console.log('📊 SSE data received:', event.data);
+                    try {
+                        const telemetry = JSON.parse(event.data);
+                        updateKPIsWithNewData(telemetry);
+                        if (telemetry.ts) {
+                            lastTs = telemetry.ts;
+                        }
+                    } catch (error) {
+                        console.error('❌ Error parsing SSE data:', error);
+                    }
+                });
+                
+                eventSource.onerror = function(event) {
+                    console.error('❌ SSE error:', event);
+                    console.log('SSE readyState:', event.target.readyState);
+                    console.log('SSE URL:', event.target.url);
+                    
+                    // Check if connection was closed or error
+                    if (event.target.readyState === EventSource.CLOSED) {
+                        console.log('SSE connection closed');
+                        updateConnectionStatus('disconnected');
+                        showToast('Mất kết nối realtime – chuyển sang polling…');
+                        
+                        // Close SSE connection
+                        if (eventSource) {
+                            eventSource.close();
+                            eventSource = null;
+                        }
+                        
+                        // Fallback to polling
+                        startPollingFallback();
+                        
+                        // Try to reconnect after 5 seconds
+                        setTimeout(function() {
+                            if (!eventSource || eventSource.readyState === EventSource.CLOSED) {
+                                console.log('🔄 Attempting to reconnect SSE...');
+                                connectSSE();
+                            }
+                        }, 5000);
+                    } else if (event.target.readyState === EventSource.CONNECTING) {
+                        console.log('SSE connecting...');
+                        updateConnectionStatus('connecting');
+                    } else {
+                        // EventSource.OPEN but error occurred - might be network issue
+                        console.log('SSE open but error occurred, state:', event.target.readyState);
+                    }
+                };
+                
+            } catch (error) {
+                console.error('❌ Failed to create EventSource:', error);
                 updateConnectionStatus('disconnected');
-                
-                // Close SSE connection
-                if (eventSource) {
-                    eventSource.close();
-                    eventSource = null;
-                }
-                
-                // Show toast message
-                showToast('Mất kết nối realtime – chuyển sang polling…');
+                showToast('Không thể kết nối SSE: ' + error.message);
                 
                 // Fallback to polling
                 startPollingFallback();
-            };
+                
+                // Try to reconnect after 5 seconds
+                setTimeout(function() {
+                    console.log('🔄 Retrying SSE connection...');
+                    connectSSE();
+                }, 5000);
+            }
         }
         
         // Update connection status indicator
@@ -692,133 +674,105 @@
             const indicator = document.getElementById('connectionStatus');
             const statusText = document.getElementById('statusText');
             
+            if (!indicator || !statusText) {
+                console.error('Status indicator elements not found');
+                return;
+            }
+            
             indicator.className = 'status-indicator status-' + status;
+            console.log('Connection status updated:', status);
             
             switch (status) {
                 case 'connected':
-                    statusText.textContent = 'Connected';
+                    statusText.textContent = `🟢 Connected - Device: ${currentDeviceId}`;
                     break;
                 case 'connecting':
-                    statusText.textContent = 'Connecting...';
+                    statusText.textContent = '🟡 Connecting...';
                     break;
                 case 'disconnected':
-                    statusText.textContent = 'Disconnected';
+                    statusText.textContent = '🔴 Disconnected - Using polling fallback';
                     break;
-            }
-        }
-        
-        // Update charts with new real-time data point
-        function updateChartsWithNewPoint(telemetry) {
-            const timestamp = new Date(telemetry.ts || telemetry.timestamp);
-            
-            // Add to AQI chart
-            if (telemetry.aqi !== null && telemetry.aqi !== undefined) {
-                aqiChart.data.datasets[0].data.push({
-                    x: timestamp,
-                    y: telemetry.aqi
-                });
-                
-                // Keep only last MAX_CHART_POINTS for performance
-                if (aqiChart.data.datasets[0].data.length > MAX_CHART_POINTS) {
-                    aqiChart.data.datasets[0].data.shift();
-                }
-                
-                aqiChart.update('none');
-            }
-            
-            // Add to PM2.5 chart
-            if (telemetry.pm25 !== null && telemetry.pm25 !== undefined) {
-                pm25Chart.data.datasets[0].data.push({
-                    x: timestamp,
-                    y: telemetry.pm25
-                });
-                
-                if (pm25Chart.data.datasets[0].data.length > MAX_CHART_POINTS) {
-                    pm25Chart.data.datasets[0].data.shift();
-                }
-                
-                pm25Chart.update('none');
             }
         }
         
         // Update KPIs with new real-time data
         function updateKPIsWithNewData(telemetry) {
-            if (telemetry.aqi !== null) {
-                document.getElementById('aqiValue').textContent = telemetry.aqi;
-                document.getElementById('aqiStatus').textContent = getAQIStatus(telemetry.aqi);
-                document.getElementById('aqiStatus').className = 'kpi-status ' + getAQIStatusClass(telemetry.aqi);
+            if (telemetry.aqi !== null && telemetry.aqi !== undefined) {
+                updateAQIDisplay(telemetry.aqi);
             }
             
-            if (telemetry.pm25 !== null) {
-                document.getElementById('pm25Value').textContent = telemetry.pm25.toFixed(1);
-                document.getElementById('pm25Status').textContent = getPM25Status(telemetry.pm25);
-                document.getElementById('pm25Status').className = 'kpi-status ' + getPM25StatusClass(telemetry.pm25);
+            if (telemetry.pm25 !== null && telemetry.pm25 !== undefined) {
+                updatePM25Display(telemetry.pm25);
             }
             
-            if (telemetry.temperature !== null) {
-                document.getElementById('tempValue').textContent = telemetry.temperature.toFixed(1) + '°';
-                document.getElementById('tempStatus').textContent = getTempStatus(telemetry.temperature);
-                document.getElementById('tempStatus').className = 'kpi-status ' + getTempStatusClass(telemetry.temperature);
+            if (telemetry.temperature !== null && telemetry.temperature !== undefined) {
+                updateTemperatureDisplay(telemetry.temperature);
             }
             
-            if (telemetry.humidity !== null) {
-                document.getElementById('humidityValue').textContent = telemetry.humidity.toFixed(0) + '%';
-                document.getElementById('humidityStatus').textContent = getHumidityStatus(telemetry.humidity);
-                document.getElementById('humidityStatus').className = 'kpi-status ' + getHumidityStatusClass(telemetry.humidity);
+            if (telemetry.humidity !== null && telemetry.humidity !== undefined) {
+                updateHumidityDisplay(telemetry.humidity);
             }
         }
         
-        // Apply custom time range
-        function applyCustomRange() {
-            const fromTime = document.getElementById('fromTime').value;
-            const toTime = document.getElementById('toTime').value;
+        // Update AQI display with enhanced visuals
+        function updateAQIDisplay(aqi) {
+            const aqiValueEl = document.getElementById('aqiValue');
+            const aqiStatusEl = document.getElementById('aqiStatus');
+            const aqiCardEl = document.getElementById('aqiCard');
+            const aqiProgressBar = document.getElementById('aqiProgressBar');
             
-            if (!fromTime || !toTime) {
-                alert('Please select both start and end times');
-                return;
-            }
+            // Update value
+            aqiValueEl.textContent = aqi;
             
-            if (new Date(fromTime) >= new Date(toTime)) {
-                alert('Start time must be before end time');
-                return;
-            }
+            // Update status
+            const status = getAQIStatus(aqi);
+            const statusClass = getAQIStatusClass(aqi);
+            aqiStatusEl.textContent = status;
+            aqiStatusEl.className = 'kpi-status ' + statusClass;
             
-            document.querySelectorAll('.time-filter-btn').forEach(b => b.classList.remove('active'));
-            currentRange = 'custom';
-            loadTimeSeriesData();
+            // Update progress bar (AQI range: 0-500)
+            const progressPercent = Math.min((aqi / 500) * 100, 100);
+            aqiProgressBar.style.width = progressPercent + '%';
+            
+            // Update card and progress bar colors
+            const cardClass = getAQICardClass(aqi);
+            const progressClass = getAQIProgressClass(aqi);
+            aqiCardEl.className = 'kpi-card enhanced ' + cardClass;
+            aqiProgressBar.className = 'progress-bar ' + progressClass;
+            
+            // Update value color
+            aqiValueEl.className = 'kpi-value enhanced ' + progressClass;
         }
         
-        // Utility functions
-        function getTimeRange(range) {
-            const now = new Date();
-            const from = new Date();
+        // Update PM2.5 display with enhanced visuals
+        function updatePM25Display(pm25) {
+            const pm25ValueEl = document.getElementById('pm25Value');
+            const pm25StatusEl = document.getElementById('pm25Status');
+            const pm25CardEl = document.getElementById('pm25Card');
+            const pm25ProgressBar = document.getElementById('pm25ProgressBar');
             
-            switch (range) {
-                case '1h':
-                    from.setHours(now.getHours() - 1);
-                    break;
-                case '6h':
-                    from.setHours(now.getHours() - 6);
-                    break;
-                case '24h':
-                    from.setDate(now.getDate() - 1);
-                    break;
-                case '7d':
-                    from.setDate(now.getDate() - 7);
-                    break;
-            }
+            // Update value (format to 1 decimal)
+            pm25ValueEl.textContent = pm25.toFixed(1);
             
-            return { from, to: now };
-        }
-        
-        function getBucketForRange(range) {
-            switch (range) {
-                case '1h': return '1m';
-                case '6h': return '5m';
-                case '24h': return '15m';
-                case '7d': return '1h';
-                default: return '5m';
-            }
+            // Update status
+            const status = getPM25Status(pm25);
+            const statusClass = getPM25StatusClass(pm25);
+            pm25StatusEl.textContent = status;
+            pm25StatusEl.className = 'kpi-status ' + statusClass;
+            
+            // Update progress bar (PM2.5 range: 0-250, but cap at 200 for better visualization)
+            const maxPM25 = 200;
+            const progressPercent = Math.min((pm25 / maxPM25) * 100, 100);
+            pm25ProgressBar.style.width = progressPercent + '%';
+            
+            // Update card and progress bar colors
+            const cardClass = getPM25CardClass(pm25);
+            const progressClass = getPM25ProgressClass(pm25);
+            pm25CardEl.className = 'kpi-card enhanced ' + cardClass;
+            pm25ProgressBar.className = 'progress-bar ' + progressClass;
+            
+            // Update value color
+            pm25ValueEl.className = 'kpi-value enhanced ' + progressClass;
         }
         
         function getAQIStatus(aqi) {
@@ -831,9 +785,30 @@
         }
         
         function getAQIStatusClass(aqi) {
-            if (aqi <= 100) return 'status-good';
-            if (aqi <= 200) return 'status-warning';
+            if (aqi <= 50) return 'status-good';
+            if (aqi <= 100) return 'status-warning';
+            if (aqi <= 150) return 'status-warning';
+            if (aqi <= 200) return 'status-danger';
+            if (aqi <= 300) return 'status-danger';
             return 'status-danger';
+        }
+        
+        function getAQICardClass(aqi) {
+            if (aqi <= 50) return 'aqi-good';
+            if (aqi <= 100) return 'aqi-moderate';
+            if (aqi <= 150) return 'aqi-unhealthy-sensitive';
+            if (aqi <= 200) return 'aqi-unhealthy';
+            if (aqi <= 300) return 'aqi-very-unhealthy';
+            return 'aqi-hazardous';
+        }
+        
+        function getAQIProgressClass(aqi) {
+            if (aqi <= 50) return 'aqi-good';
+            if (aqi <= 100) return 'aqi-moderate';
+            if (aqi <= 150) return 'aqi-unhealthy-sensitive';
+            if (aqi <= 200) return 'aqi-unhealthy';
+            if (aqi <= 300) return 'aqi-very-unhealthy';
+            return 'aqi-hazardous';
         }
         
         function getPM25Status(pm25) {
@@ -845,33 +820,149 @@
         }
         
         function getPM25StatusClass(pm25) {
-            if (pm25 <= 35.4) return 'status-good';
-            if (pm25 <= 150.4) return 'status-warning';
+            if (pm25 <= 12) return 'status-good';
+            if (pm25 <= 35.4) return 'status-warning';
+            if (pm25 <= 55.4) return 'status-warning';
+            if (pm25 <= 150.4) return 'status-danger';
             return 'status-danger';
+        }
+        
+        function getPM25CardClass(pm25) {
+            if (pm25 <= 12) return 'pm25-good';
+            if (pm25 <= 35.4) return 'pm25-moderate';
+            if (pm25 <= 55.4) return 'pm25-unhealthy-sensitive';
+            if (pm25 <= 150.4) return 'pm25-unhealthy';
+            return 'pm25-very-unhealthy';
+        }
+        
+        function getPM25ProgressClass(pm25) {
+            if (pm25 <= 12) return 'pm25-good';
+            if (pm25 <= 35.4) return 'pm25-moderate';
+            if (pm25 <= 55.4) return 'pm25-unhealthy-sensitive';
+            if (pm25 <= 150.4) return 'pm25-unhealthy';
+            return 'pm25-very-unhealthy';
+        }
+        
+        // Update Temperature display with enhanced visuals
+        function updateTemperatureDisplay(temp) {
+            const tempValueEl = document.getElementById('tempValue');
+            const tempStatusEl = document.getElementById('tempStatus');
+            const tempCardEl = document.getElementById('tempCard');
+            const tempProgressBar = document.getElementById('tempProgressBar');
+            
+            // Update value (format to 1 decimal)
+            tempValueEl.textContent = temp.toFixed(1);
+            
+            // Update status
+            const status = getTempStatus(temp);
+            const statusClass = getTempStatusClass(temp);
+            tempStatusEl.textContent = status;
+            tempStatusEl.className = 'kpi-status ' + statusClass;
+            
+            // Update progress bar (Temperature range: -10°C to 40°C)
+            const minTemp = -10;
+            const maxTemp = 40;
+            const progressPercent = Math.min(Math.max(((temp - minTemp) / (maxTemp - minTemp)) * 100, 0), 100);
+            tempProgressBar.style.width = progressPercent + '%';
+            
+            // Update card and progress bar colors
+            const cardClass = getTempCardClass(temp);
+            const progressClass = getTempProgressClass(temp);
+            tempCardEl.className = 'kpi-card enhanced ' + cardClass;
+            tempProgressBar.className = 'progress-bar ' + progressClass;
+            
+            // Update value color
+            tempValueEl.className = 'kpi-value enhanced ' + progressClass;
+        }
+        
+        // Update Humidity display with enhanced visuals
+        function updateHumidityDisplay(humidity) {
+            const humidityValueEl = document.getElementById('humidityValue');
+            const humidityStatusEl = document.getElementById('humidityStatus');
+            const humidityCardEl = document.getElementById('humidityCard');
+            const humidityProgressBar = document.getElementById('humidityProgressBar');
+            
+            // Update value (format to integer)
+            humidityValueEl.textContent = Math.round(humidity);
+            
+            // Update status
+            const status = getHumidityStatus(humidity);
+            const statusClass = getHumidityStatusClass(humidity);
+            humidityStatusEl.textContent = status;
+            humidityStatusEl.className = 'kpi-status ' + statusClass;
+            
+            // Update progress bar (Humidity range: 0-100%)
+            const progressPercent = Math.min(Math.max(humidity, 0), 100);
+            humidityProgressBar.style.width = progressPercent + '%';
+            
+            // Update card and progress bar colors
+            const cardClass = getHumidityCardClass(humidity);
+            const progressClass = getHumidityProgressClass(humidity);
+            humidityCardEl.className = 'kpi-card enhanced ' + cardClass;
+            humidityProgressBar.className = 'progress-bar ' + progressClass;
+            
+            // Update value color
+            humidityValueEl.className = 'kpi-value enhanced ' + progressClass;
         }
         
         function getTempStatus(temp) {
-            if (temp >= 18 && temp <= 24) return 'Comfortable';
-            if (temp >= 15 && temp <= 30) return 'Acceptable';
-            return 'Extreme';
+            if (temp >= 18 && temp <= 25) return 'Comfortable';
+            if (temp >= 15 && temp < 18) return 'Cool';
+            if (temp > 25 && temp <= 30) return 'Warm';
+            if (temp > 30) return 'Hot';
+            return 'Cold';
         }
         
         function getTempStatusClass(temp) {
-            if (temp >= 18 && temp <= 24) return 'status-good';
-            if (temp >= 15 && temp <= 30) return 'status-warning';
-            return 'status-danger';
+            if (temp >= 18 && temp <= 25) return 'status-good';
+            if (temp >= 15 && temp < 18 || temp > 25 && temp <= 30) return 'status-warning';
+            return 'status-warning';
+        }
+        
+        function getTempCardClass(temp) {
+            if (temp >= 18 && temp <= 25) return 'temp-comfortable';
+            if (temp >= 15 && temp < 18) return 'temp-cool';
+            if (temp > 25 && temp <= 30) return 'temp-warm';
+            if (temp > 30) return 'temp-hot';
+            return 'temp-cold';
+        }
+        
+        function getTempProgressClass(temp) {
+            if (temp >= 18 && temp <= 25) return 'temp-comfortable';
+            if (temp >= 15 && temp < 18) return 'temp-cool';
+            if (temp > 25 && temp <= 30) return 'temp-warm';
+            if (temp > 30) return 'temp-hot';
+            return 'temp-cold';
         }
         
         function getHumidityStatus(humidity) {
             if (humidity >= 40 && humidity <= 60) return 'Optimal';
-            if (humidity >= 30 && humidity <= 70) return 'Acceptable';
-            return 'Poor';
+            if ((humidity >= 30 && humidity < 40) || (humidity > 60 && humidity <= 70)) return 'Comfortable';
+            if (humidity < 30) return 'Dry';
+            if (humidity > 70 && humidity <= 80) return 'Humid';
+            return 'Very Humid';
         }
         
         function getHumidityStatusClass(humidity) {
             if (humidity >= 40 && humidity <= 60) return 'status-good';
-            if (humidity >= 30 && humidity <= 70) return 'status-warning';
-            return 'status-danger';
+            if ((humidity >= 30 && humidity < 40) || (humidity > 60 && humidity <= 70)) return 'status-warning';
+            return 'status-warning';
+        }
+        
+        function getHumidityCardClass(humidity) {
+            if (humidity >= 40 && humidity <= 60) return 'humidity-optimal';
+            if ((humidity >= 30 && humidity < 40) || (humidity > 60 && humidity <= 70)) return 'humidity-comfortable';
+            if (humidity < 30) return 'humidity-dry';
+            if (humidity > 70 && humidity <= 80) return 'humidity-humid';
+            return 'humidity-very-humid';
+        }
+        
+        function getHumidityProgressClass(humidity) {
+            if (humidity >= 40 && humidity <= 60) return 'humidity-optimal';
+            if ((humidity >= 30 && humidity < 40) || (humidity > 60 && humidity <= 70)) return 'humidity-comfortable';
+            if (humidity < 30) return 'humidity-dry';
+            if (humidity > 70 && humidity <= 80) return 'humidity-humid';
+            return 'humidity-very-humid';
         }
         
         function showError(message) {
@@ -918,7 +1009,6 @@
                     // Only update if response.ts > lastTs
                     if (data.ts && (!lastTs || data.ts > lastTs)) {
                         console.log('Polling: New data, ts:', data.ts, 'lastTs:', lastTs);
-                        updateChartsWithNewPoint(data);
                         updateKPIsWithNewData(data);
                         lastTs = data.ts;
                         
